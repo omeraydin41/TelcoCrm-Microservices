@@ -8,8 +8,14 @@ namespace Domain.Enums
 {
     public enum ContactMediumType
     {
-        Email,
-        MobilePhone,
-        HomePhone
+        Email=1,
+        MobilePhone=2,
+        HomePhone=3
+    }
+    public enum BillingAccountStatus
+    {
+        Active=1,//aktif
+        Inactive =2,//pasif
+        Suspended = 3//askıya alınmış
     }
 }

@@ -13,7 +13,7 @@
 
         }
 
-        public IndividualCustomer(Guid id, string firstName, string lastName, string nationalIdentity, DateTime birthDate)
+        public IndividualCustomer(Guid id, string firstName, string lastName, string nationalIdentity, DateTime birthDate) : this()//bşreysel kullanıcılar için ayrı bir sınıf oluşturduk. Customer sınıfından miras alır.
         {
             Id = id;
             FirstName = firstName;
