@@ -1,8 +1,9 @@
-﻿namespace Domain.Entities
+﻿using CoreDomain;
+
+namespace Domain.Entities
 {
-    public class District
+    public class District:BaseEntity<short>
     {
-        public short Id { get; set; }
         public string Name { get; set; }
         public short CityId { get; set; }
         public virtual City City { get; set; } //nav property erişim için virtual olarak tanımlandı. Bu sayede lazy loading özelliği kullanılabilir.    

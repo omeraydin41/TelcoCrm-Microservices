@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CoreDomain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,14 +7,12 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class Customer
+
+    public class Customer:BaseEntity<Guid>//oluşturduğumuz nuget paketınden miras alıyoruz Id türünu burdan guid olarak belirledik
     {
       
-        public Guid Id { get; set; }
         public string CustomerNumber { get; set; }
-        public DateTime CreatedTime { get; set; }
-        public DateTime? UpdatedTime { get; set; }//? null geçilebılır alan denir
-        public DateTime? DeletedTime { get; set; }
+      
 
         public virtual ICollection<BillingAccount> BillingAccounts { get; set; }
         public Customer()

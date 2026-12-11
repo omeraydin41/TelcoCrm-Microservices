@@ -1,4 +1,5 @@
-﻿using Domain.Enums;
+﻿using CoreDomain;
+using Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,9 +8,8 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class ContactMedium
+    public class ContactMedium : BaseEntity<Guid>//oluşturduğumuz nuget paketınden miras alıyoruz Id türünu burdan guid olarak belirledik
     {
-        public Guid Id { get; set; }
         public Guid CustomerId { get; set; }
         public ContactMediumType MyProperty { get; set; }
         public string Value { get; set; }
