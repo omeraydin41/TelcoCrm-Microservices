@@ -11,7 +11,7 @@ namespace Domain.Entities
     public class ContactMedium : BaseEntity<Guid>//oluşturduğumuz nuget paketınden miras alıyoruz Id türünu burdan guid olarak belirledik
     {
         public Guid CustomerId { get; set; }
-        public ContactMediumType MyProperty { get; set; }
+        public ContactMediumType Type { get; set; }
         public string Value { get; set; }
         public bool IsPrimary { get; set; }
         public virtual Customer Customer { get; set; } //nav property erişim için virtual olarak tanımlandı. Bu sayede lazy loading özelliği kullanılabilir.

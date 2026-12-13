@@ -8,19 +8,18 @@ using System.Threading.Tasks;
 namespace Domain.Entities
 {
 
-    public class Customer:BaseEntity<Guid>//oluşturduğumuz nuget paketınden miras alıyoruz Id türünu burdan guid olarak belirledik
+    public class Customer : BaseEntity<Guid> // oluşturduğumuz nuget paketınden miras alıyoruz Id türünu burdan guid olarak belirledik
     {
-      
         public string CustomerNumber { get; set; }
-      
 
+        public virtual ICollection<Address> Addresses { get; set; }
         public virtual ICollection<BillingAccount> BillingAccounts { get; set; }
+
         public Customer()
         {
-            BillingAccounts=new HashSet<BillingAccount>();
+            Addresses = new HashSet<Address>();
+            BillingAccounts = new HashSet<BillingAccount>();
         }
-
-
     }
     /*
      Ortak özellikleri `Customer` sınıfında toplayarak kod tekrarını önlemek, 
