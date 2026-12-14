@@ -5,7 +5,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddControllers();
-builder.Services.AddDbContext<CustomerDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("CustomerDbConnection")));
+builder.Services.AddDbContext<CustomerDbContext>(options => options.UseNpgsql
+(builder.Configuration.GetConnectionString("CustomerDbConnection"), npgsql => 
+{
+    npgsql.MigrationsAssembly(typeof(CustomerDbContext).Assembly.FullName);
+
+}).UseSnakeCaseNamingConvention()
+);
 
 builder.Services.AddOpenApi();
 

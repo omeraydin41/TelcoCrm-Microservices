@@ -19,11 +19,11 @@ namespace Domain.Entities
         public ContactMedium()
         {
         }
-        public ContactMedium(Guid ıd, Guid customerId, ContactMediumType myProperty, string value, bool ısPrimary, Customer customer)
+        public ContactMedium(Guid ıd, Guid customerId, ContactMediumType type, string value, bool ısPrimary, Customer customer)
         {
             Id = ıd;
             CustomerId = customerId;
-            MyProperty = myProperty;
+            Type = type;
             Value = value;
             IsPrimary = ısPrimary;
             Customer = customer;

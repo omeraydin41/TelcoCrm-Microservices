@@ -1,0 +1,15 @@
+version: '3.6'
+
+services: 
+
+ #db configurations
+ customerdb:
+  image: postgres
+  container_name: customerdb
+  ports:
+    - "5433:5432"
+  environment:
+    - POSTGRES_USER=admin
+    - POSTGRES_PASSWORD=123456
+    - POSTGRES_DB=customerdb
+ 
